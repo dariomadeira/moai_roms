@@ -1,8 +1,8 @@
 {
   "name": "Moai Arcade Official ROM Repository",
-  "version": "1.7.0",
-  "updatedAt": "2026-11-15",
-  "totalGames": 16,
+  "version": "1.8.0",
+  "updatedAt": "2026-12-03",
+  "totalGames": 18,
   "plugins": {
     "arcade": {
       "id": "arcade",
@@ -276,6 +276,38 @@
       "cover": "covers/sf2ce_v2.jpg",
       "description": "1992, World 920513. ZIP completo: 28/28 archivos verificados por nombre, tamaño y CRC con FBNeo, incluidos 18 obligatorios y 10 PLD opcionales. Seis botones de acción. Requiere motor FBNeo. Pendiente prueba de partida y controles en Google TV Streamer.",
       "sha256": "934a64cb81871d271a369dc4e1edf535ab0a3af7c60c59be2a366fd1eacbef7c"
+    },
+    {
+      "id": "dino",
+      "name": "Cadillacs and Dinosaurs",
+      "filename": "dino.zip",
+      "system": "CPS-1",
+      "year": "1993",
+      "company": "Capcom",
+      "genre": "Beat 'em up / Acción",
+      "players": 2,
+      "sizeBytes": 4116096,
+      "sizeLabel": "3.9 MB",
+      "url": "dino.zip",
+      "cover": "covers/dino_v2.jpg",
+      "description": "Clásico beat 'em up cooperativo de Capcom en CPS-1 ambientado en el siglo XXVI, donde Jack Tenrec, Hannah Dundee, Mustapha Cairo y Mess O'Bradovich enfrentan cazadores furtivos y dinosaurios.",
+      "sha256": "f281737ccb848bdc942ef094f6a5a96aabe4659ba901759dbc1ac6ecebc17a39"
+    },
+    {
+      "id": "ssriders",
+      "name": "Sunset Riders",
+      "filename": "ssriders.zip",
+      "system": "Konami · Arcade",
+      "year": "1991",
+      "company": "Konami",
+      "genre": "Run and Gun / Acción",
+      "players": 2,
+      "sizeBytes": 2274598,
+      "sizeLabel": "2.2 MB",
+      "url": "ssriders.zip",
+      "cover": "covers/ssriders_v2.jpg",
+      "description": "Icónico run-and-gun del lejano oeste de Konami protagonizado por Steve, Billy, Bob y Cormano persiguiendo forajidos a tiros, a caballo y en tren.",
+      "sha256": "1fd2361c02284c8dbca9ba3df547c9d22e15f280ca92d801ea8f1ac8dfd3c622"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "id": "dino",
+  "name": "Cadillacs and Dinosaurs",
+  "filename": "dino.zip",
+  "system": "CPS-1",
+  "year": "1993",
+  "company": "Capcom",
+  "genre": "Beat 'em up / Acción",
+  "players": 2,
+  "sizeBytes": 4116096,
+  "sizeLabel": "3.9 MB",
+  "url": "dino.zip",
+  "cover": "covers/dino_v2.jpg",
+  "description": "Clásico beat 'em up cooperativo de Capcom en CPS-1 ambientado en el siglo XXVI, donde Jack Tenrec, Hannah Dundee, Mustapha Cairo y Mess O'Bradovich enfrentan cazadores furtivos y dinosaurios.",
+  "sha256": "f281737ccb848bdc942ef094f6a5a96aabe4659ba901759dbc1ac6ecebc17a39"
+}

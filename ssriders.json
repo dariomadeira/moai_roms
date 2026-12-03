@@ -1,0 +1,16 @@
+{
+  "id": "ssriders",
+  "name": "Sunset Riders",
+  "filename": "ssriders.zip",
+  "system": "Konami · Arcade",
+  "year": "1991",
+  "company": "Konami",
+  "genre": "Run and Gun / Acción",
+  "players": 2,
+  "sizeBytes": 2274598,
+  "sizeLabel": "2.2 MB",
+  "url": "ssriders.zip",
+  "cover": "covers/ssriders_v2.jpg",
+  "description": "Icónico run-and-gun del lejano oeste de Konami protagonizado por Steve, Billy, Bob y Cormano persiguiendo forajidos a tiros, a caballo y en tren.",
+  "sha256": "1fd2361c02284c8dbca9ba3df547c9d22e15f280ca92d801ea8f1ac8dfd3c622"
+}

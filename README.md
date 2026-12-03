@@ -22,6 +22,8 @@ Repositorio oficial de ROMs arcade para el módulo **Arcade** de **Moai TV**.
 | `flipjack.zip` | Flipper Jack | Jackson · Arcade | 1983 | ~30.1 KB |
 | `hangon.zip` | Hang-On (Rev A) | Sega · Arcade | 1985 | ~0.4 MB |
 | `sf2ce.zip` | Street Fighter II · Champion Edition | Capcom CPS1 · Arcade | 1992 | ~3.4 MB |
+| `dino.zip` | Cadillacs and Dinosaurs | CPS-1 | 1993 | ~3.9 MB |
+| `ssriders.zip` | Sunset Riders | Konami · Arcade | 1991 | ~2.2 MB |
 
 ## Estructura de Catálogo
 
