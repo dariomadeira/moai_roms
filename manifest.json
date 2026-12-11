@@ -1,7 +1,7 @@
 {
   "name": "Moai Arcade Official ROM Repository",
-  "version": "1.9.0",
-  "updatedAt": "2026-12-10",
+  "version": "1.10.0",
+  "updatedAt": "2026-12-11",
   "totalGames": 18,
   "plugins": {
     "arcade": {
@@ -323,6 +323,76 @@
       "cover": "covers/ssriders_v2.jpg",
       "description": "Icónico run-and-gun del lejano oeste de Konami protagonizado por Steve, Billy, Bob y Cormano persiguiendo forajidos a tiros, a caballo y en tren.",
       "sha256": "1fd2361c02284c8dbca9ba3df547c9d22e15f280ca92d801ea8f1ac8dfd3c622"
+    }
+  ],
+  "adventures": [
+    {
+      "id": "bass",
+      "name": "Beneath a Steel Sky",
+      "target": "sky",
+      "language": "es",
+      "year": "1994",
+      "company": "Revolution Software",
+      "genre": "Aventura gráfica / Ciencia ficción",
+      "voices": "Inglés",
+      "subtitles": "Español",
+      "cover": "covers/bass_v1.jpg",
+      "description": "En una ciudad futurista dominada por una computadora, Robert Foster busca escapar junto a su robot Joey. Clásico ciberpunk con voces completas.",
+      "game": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/bass-juego.zip",
+        "sizeBytes": 69371673,
+        "sha256": "437f203450d83b6d7a02d13bdc8f463f63ef14098a5397b8de7aaac924b68a4e"
+      },
+      "engine": "scummvm",
+      "sizeBytes": 69371673,
+      "sizeLabel": "66.2 MB"
+    },
+    {
+      "id": "drascula",
+      "name": "Drascula: The Vampire Strikes Back",
+      "target": "drascula",
+      "language": "es",
+      "year": "1996",
+      "company": "Alcachofa Soft",
+      "genre": "Aventura gráfica / Humor",
+      "voices": "Español",
+      "subtitles": "Español",
+      "cover": "covers/drascula_v1.jpg",
+      "description": "Aventura española de humor absurdo: John Hacker viaja a Transilvania para rescatar a su novia del conde Drascula. Con voces en español.",
+      "game": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/drascula-juego.zip",
+        "sizeBytes": 67681178,
+        "sha256": "8973b6926c63921d292f0760de328ed3e8a039b3f0b6b6f6fc530303887c111b"
+      },
+      "audio": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/drascula-audio.zip",
+        "sizeBytes": 36531452,
+        "sha256": "b508ee7f43b1c0b60bcb167d0d07ad651fbb3203752dd427f8578d67613d0666"
+      },
+      "engine": "scummvm",
+      "sizeBytes": 104212630,
+      "sizeLabel": "99.4 MB"
+    },
+    {
+      "id": "lure",
+      "name": "Lure of the Temptress",
+      "target": "lure",
+      "language": "es",
+      "year": "1992",
+      "company": "Revolution Software",
+      "genre": "Aventura gráfica / Fantasía",
+      "voices": "Sin voces",
+      "subtitles": "Español",
+      "cover": "covers/lure_v1.jpg",
+      "description": "Diermot, un campesino prisionero, debe liberar al pueblo de Turnvale del hechizo de la bruja Selena. La primera aventura de Revolution.",
+      "game": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/lure-juego.zip",
+        "sizeBytes": 2175539,
+        "sha256": "174bc5c970246212c3148c8c19e8b2ea668773bd442286932088c0abd41362f8"
+      },
+      "engine": "scummvm",
+      "sizeBytes": 2175539,
+      "sizeLabel": "2.1 MB"
     }
   ]
 }

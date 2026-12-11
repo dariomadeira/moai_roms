@@ -48,4 +48,6 @@ La app comprueba cada archivo con su `sha256` antes de instalarlo: si no coincid
   2. Poner los hashes nuevos en `plugins.arcade.sha256`.
   3. **Subir `plugins.arcade.version`** (ej. `1.0.0` → `1.1.0`). La app avisa "Nueva versión" cuando la instalada es otra, y el motor nuevo se usa al volver a abrir la app.
 
+- **Aventuras (ScummVM):** la sección `adventures` lista juegos freeware. Los zips van en un Release (hoy `adventures-v1`, porque superan el límite de 100 MB del repo) y las carátulas en `covers/`. Cada juego trae `game` (lo mínimo para jugar) y opcionalmente `audio` (voces/música que se bajan después), cada uno con `url`, `sizeBytes` y `sha256`; `target` es el id de ScummVM. Solo freeware con licencia redistribuible: nada comercial.
+
 Todo lo que se sube a `main` les llega a todos los TV al momento: probar antes en una rama.
