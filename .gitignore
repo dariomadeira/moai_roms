@@ -1,0 +1,4 @@
+# Cores de ScummVM: se publican como assets de GitHub Release
+# (pesan >100 MB, no entran por raw.githubusercontent ni git normal).
+cores/*/libscummvm.so
+cores/_src/
