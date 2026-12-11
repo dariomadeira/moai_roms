@@ -361,8 +361,8 @@
       "description": "Aventura española de humor absurdo: John Hacker viaja a Transilvania para rescatar a su novia del conde Drascula. Con voces en español.",
       "game": {
         "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/drascula-juego.zip",
-        "sizeBytes": 67681178,
-        "sha256": "8973b6926c63921d292f0760de328ed3e8a039b3f0b6b6f6fc530303887c111b"
+        "sizeBytes": 67797855,
+        "sha256": "922ada1ededaef3a53267aa1b197c19d2e376f5dab00998507c70458387e8444"
       },
       "audio": {
         "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/drascula-audio.zip",
@@ -370,8 +370,8 @@
         "sha256": "b508ee7f43b1c0b60bcb167d0d07ad651fbb3203752dd427f8578d67613d0666"
       },
       "engine": "scummvm",
-      "sizeBytes": 104212630,
-      "sizeLabel": "99.4 MB"
+      "sizeBytes": 104329307,
+      "sizeLabel": "99.5 MB"
     },
     {
       "id": "lure",
@@ -387,12 +387,12 @@
       "description": "Diermot, un campesino prisionero, debe liberar al pueblo de Turnvale del hechizo de la bruja Selena. La primera aventura de Revolution.",
       "game": {
         "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/lure-juego.zip",
-        "sizeBytes": 2175539,
-        "sha256": "174bc5c970246212c3148c8c19e8b2ea668773bd442286932088c0abd41362f8"
+        "sizeBytes": 2410887,
+        "sha256": "16a2e2452b194cd3d745010b7e64b7edf9bf7880a52ca9bc44ab3515cdbfc658"
       },
       "engine": "scummvm",
-      "sizeBytes": 2175539,
-      "sizeLabel": "2.1 MB"
+      "sizeBytes": 2410887,
+      "sizeLabel": "2.3 MB"
     }
   ]
 }
