@@ -1,0 +1,189 @@
+From 9003e27c26bbff14e6a5de12e37ec82968f36f39 Mon Sep 17 00:00:00 2001
+From: dariomadeira <dariomadeira@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 20:26:18 -0300
+Subject: [PATCH 1/2] LIBRETRO: allow loading a second game in the same process
+
+Reset the command line at every retro_load_game() (a second target was
+appended and scummvm_main() exited on the stray argument), and recreate
+the audio CD manager together with the mixer in initBackend() (it kept a
+pointer to the deleted mixer and crashed on CD audio).
+---
+ backends/platform/libretro/src/libretro-core.cpp    | 5 +++++
+ backends/platform/libretro/src/libretro-os-base.cpp | 5 +++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/backends/platform/libretro/src/libretro-core.cpp b/backends/platform/libretro/src/libretro-core.cpp
+index 5cf037d665..b2a8d254a6 100644
+--- a/backends/platform/libretro/src/libretro-core.cpp
++++ b/backends/platform/libretro/src/libretro-core.cpp
+@@ -1148,6 +1148,11 @@ bool retro_load_game(const struct retro_game_info *game) {
+ 		return false;
+ 	}
+ 
++	/* Start from a clean command line on every load: otherwise a second
++	 * retro_load_game() appends a second target, scummvm_main() rejects it as
++	 * a stray argument and calls exit(1), taking the whole frontend down. */
++	init_command_params();
++
+ #ifdef LIBRETRO_DEBUG
+ 	char debug_buf[] = "--debuglevel=11";
+ 	parse_command_params(debug_buf);
+diff --git a/backends/platform/libretro/src/libretro-os-base.cpp b/backends/platform/libretro/src/libretro-os-base.cpp
+index 7d86fa9333..78893552a3 100644
+--- a/backends/platform/libretro/src/libretro-os-base.cpp
++++ b/backends/platform/libretro/src/libretro-os-base.cpp
+@@ -71,6 +71,11 @@ void OSystem_libretro::initBackend() {
+ 	if (! ConfMan.hasKey("libretro_hooks_clear"))
+ 		ConfMan.set("libretro_hooks_clear", 0);
+ 
++	/* The audio CD manager caches the mixer pointer: drop it before the mixer so
++	 * BaseBackend::initBackend() recreates it, or a second game plays CD audio
++	 * through the deleted mixer and crashes. */
++	delete _audiocdManager;
++	_audiocdManager = nullptr;
+ 	delete _timerManager;
+ 	_timerManager = nullptr;
+ 	delete _mixer;
+-- 
+2.56.1
+
+
+From 79a7e6579dd2e0b7edcbfa6b625435080189eacf Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Dar=C3=ADo?= <dario@customer.bnssarg1.isp.starlink.com>
+Date: Fri, 11 Dec 2026 21:07:23 -0300
+Subject: [PATCH 2/2] LIBRETRO: autosave on quit, resume_autosave, optional
+ hidden Return to Launcher
+
+- Save the autosave slot when the frontend asks to quit.
+- resume_autosave=true loads each engine's own autosave slot at start.
+- gui_hide_return_to_launcher=true hides the GMM button (no launcher).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../platform/libretro/include/libretro-os.h    |  3 +++
+ .../platform/libretro/src/libretro-os-base.cpp |  2 ++
+ .../libretro/src/libretro-os-events.cpp        | 18 +++++++++++++++---
+ base/main.cpp                                  | 12 ++++++++++++
+ engines/dialogs.cpp                            |  3 +++
+ 5 files changed, 35 insertions(+), 3 deletions(-)
+
+diff --git a/backends/platform/libretro/include/libretro-os.h b/backends/platform/libretro/include/libretro-os.h
+index 2f42edb370..349049e926 100644
+--- a/backends/platform/libretro/include/libretro-os.h
++++ b/backends/platform/libretro/include/libretro-os.h
+@@ -69,6 +69,9 @@ private:
+ 	Common::String s_saveDir;
+ 	Common::String s_playlistDir;
+ 	Common::List<Common::Event> _events;
++	/* Quit asked by the frontend: autosave once on the emulation thread first. */
++	bool _quitPending = false;
++	bool _quitAutosaved = false;
+ 
+ public:
+ 	Audio::MixerImpl *_mixer;
+diff --git a/backends/platform/libretro/src/libretro-os-base.cpp b/backends/platform/libretro/src/libretro-os-base.cpp
+index 78893552a3..f5ceb478e1 100644
+--- a/backends/platform/libretro/src/libretro-os-base.cpp
++++ b/backends/platform/libretro/src/libretro-os-base.cpp
+@@ -76,6 +76,8 @@ void OSystem_libretro::initBackend() {
+ 	 * through the deleted mixer and crashes. */
+ 	delete _audiocdManager;
+ 	_audiocdManager = nullptr;
++	_quitPending = false;
++	_quitAutosaved = false;
+ 	delete _timerManager;
+ 	_timerManager = nullptr;
+ 	delete _mixer;
+diff --git a/backends/platform/libretro/src/libretro-os-events.cpp b/backends/platform/libretro/src/libretro-os-events.cpp
+index 11cc9de9c5..61c0d70b3a 100644
+--- a/backends/platform/libretro/src/libretro-os-events.cpp
++++ b/backends/platform/libretro/src/libretro-os-events.cpp
+@@ -20,6 +20,7 @@
+ 
+ #include "common/list.h"
+ #include "common/events.h"
++#include "engines/engine.h"
+ 
+ #include "backends/platform/libretro/include/libretro-defs.h"
+ #include "backends/platform/libretro/include/libretro-core.h"
+@@ -32,6 +33,17 @@
+ 
+ bool OSystem_libretro::pollEvent(Common::Event &event) {
+ 	((LibretroTimerManager *)_timerManager)->checkThread(THREAD_SWITCH_POLL);
++	if (_quitPending) {
++		/* Same thread and context as the periodic autosave, so the game can be
++		 * resumed from the autosave slot after the frontend closes it. */
++		_quitPending = false;
++		if (!_quitAutosaved && g_engine) {
++			_quitAutosaved = true;
++			g_engine->saveAutosaveIfEnabled();
++		}
++		event.type = Common::EVENT_QUIT;
++		return true;
++	}
+ 	if (!_events.empty()) {
+ 		event = _events.front();
+ 		_events.pop_front();
+@@ -62,12 +74,12 @@ Common::MutexInternal *OSystem_libretro::createMutex(void) {
+ }
+ 
+ void OSystem_libretro::requestQuit() {
+-	Common::Event ev;
+-	ev.type = Common::EVENT_QUIT;
+-	LIBRETRO_G_SYSTEM->getEventManager()->pushEvent(ev);
++	_quitPending = true;
+ }
+ 
+ void OSystem_libretro::resetQuit() {
++	_quitPending = false;
++	_quitAutosaved = false;
+ 	LIBRETRO_G_SYSTEM->getEventManager()->resetQuit();
+ }
+ 
+diff --git a/base/main.cpp b/base/main.cpp
+index ef3997f120..41cb764987 100644
+--- a/base/main.cpp
++++ b/base/main.cpp
+@@ -38,6 +38,7 @@
+ 
+ #include "common/archive.h"
+ #include "common/config-manager.h"
++#include "common/savefile.h"
+ #include "common/debug.h"
+ #include "common/debug-channels.h" /* for debug manager */
+ #include "common/events.h"
+@@ -223,6 +224,17 @@ static Common::Error runGame(const Plugin *enginePlugin, OSystem &system, const
+ 		// Apparently some engines query them in their constructor, thus we
+ 		// need to set this up before instance creation.
+ 		metaEngine.registerDefaultSettings(target);
++		// "resume_autosave": the frontend wants to continue where the player
++		// left off. Each engine knows its own autosave slot and file name.
++		if (ConfMan.hasKey("resume_autosave") && ConfMan.getBool("resume_autosave")) {
++			const int slot = metaEngine.getAutosaveSlot();
++			Common::InSaveFile *save = slot < 0 ? nullptr :
++				system.getSavefileManager()->openForLoading(metaEngine.getSavegameFile(slot, target.c_str()));
++			if (save) {
++				delete save;
++				ConfMan.setInt("save_slot", slot, Common::ConfigManager::kTransientDomain);
++			}
++		}
+ 		err = metaEngine.createInstance(&system, &engine, game, meDescriptor);
+ 	}
+ 
+diff --git a/engines/dialogs.cpp b/engines/dialogs.cpp
+index 28690bd02a..ee60e0427d 100644
+--- a/engines/dialogs.cpp
++++ b/engines/dialogs.cpp
+@@ -89,6 +89,9 @@ MainMenuDialog::MainMenuDialog(Engine *engine)
+ 	else
+ 		_returnToLauncherButton = new GUI::ButtonWidget(this, "GlobalMenu.ReturnToLauncher", _c("~R~eturn to Launcher", "lowres"), Common::U32String(), kLauncherCmd);
+ 	_returnToLauncherButton->setEnabled(_engine->hasFeature(Engine::kSupportsReturnToLauncher));
++	// Frontends that only run one game (no launcher to go back to) can hide it.
++	if (ConfMan.hasKey("gui_hide_return_to_launcher") && ConfMan.getBool("gui_hide_return_to_launcher"))
++		_returnToLauncherButton->setVisible(false);
+ 
+ 	if (!g_system->hasFeature(OSystem::kFeatureNoQuit) && (!(ConfMan.getBool("gui_return_to_launcher_at_exit")) || !_engine->hasFeature(Engine::kSupportsReturnToLauncher)))
+ 		new GUI::ButtonWidget(this, "GlobalMenu.Quit", _("~Q~uit"), Common::U32String(), kQuitCmd);
+-- 
+2.56.1
+

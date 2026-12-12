@@ -22,16 +22,16 @@
     "scummvm": {
       "id": "scummvm",
       "name": "Moai ScummVM Engine",
-      "version": "moai-1",
+      "version": "moai-2",
       "cores": {
-        "arm64-v8a": "https://github.com/dariomadeira/moai_roms/releases/download/scummvm-moai-1/libscummvm-arm64-v8a.so",
-        "armeabi-v7a": "https://github.com/dariomadeira/moai_roms/releases/download/scummvm-moai-1/libscummvm-armeabi-v7a.so",
-        "x86_64": "https://github.com/dariomadeira/moai_roms/releases/download/scummvm-moai-1/libscummvm-x86_64.so"
+        "arm64-v8a": "https://github.com/dariomadeira/moai_roms/releases/download/scummvm-moai-2/libscummvm-arm64-v8a.so",
+        "armeabi-v7a": "https://github.com/dariomadeira/moai_roms/releases/download/scummvm-moai-2/libscummvm-armeabi-v7a.so",
+        "x86_64": "https://github.com/dariomadeira/moai_roms/releases/download/scummvm-moai-2/libscummvm-x86_64.so"
       },
       "sha256": {
-        "arm64-v8a": "4d8d2cf7264a41dafbb4d2b239ddfd208592ddaeec7e6260b4125395276fe9a3",
-        "armeabi-v7a": "cb6aaaf9565643d425feec5b9de384c5fa0d3cfa12bb1facef2559a514376b0c",
-        "x86_64": "ae818fdf2737ed6f3c89a2382206c50cf2e26bd1578b008dc7cedaa13ea7d124"
+        "arm64-v8a": "ddbde33a728fe27d2116aee7f80e8841c171c12974f8dbac90500dd887e10582",
+        "armeabi-v7a": "d5a2565e78a93761c78f4a5e776e7c60a1344f0100365b3a3c11d7ffa2094500",
+        "x86_64": "34dcc87e8c30a17f3df7898d9d304d4cc3bc14e0f56fc67efeeffed5f98f6ba6"
       }
     }
   },
