@@ -327,74 +327,6 @@
   ],
   "adventures": [
     {
-      "id": "bass",
-      "name": "Beneath a Steel Sky",
-      "target": "sky",
-      "language": "es",
-      "year": "1994",
-      "company": "Revolution Software",
-      "genre": "Aventura gráfica / Ciencia ficción",
-      "voices": "Inglés",
-      "subtitles": "Español",
-      "cover": "covers/bass_v1.jpg",
-      "description": "En una ciudad futurista dominada por una computadora, Robert Foster busca escapar junto a su robot Joey. Clásico ciberpunk con voces completas.",
-      "game": {
-        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/bass-juego.zip",
-        "sizeBytes": 69371673,
-        "sha256": "437f203450d83b6d7a02d13bdc8f463f63ef14098a5397b8de7aaac924b68a4e"
-      },
-      "engine": "scummvm",
-      "sizeBytes": 69371673,
-      "sizeLabel": "66.2 MB"
-    },
-    {
-      "id": "drascula",
-      "name": "Drascula: The Vampire Strikes Back",
-      "target": "drascula",
-      "language": "es",
-      "year": "1996",
-      "company": "Alcachofa Soft",
-      "genre": "Aventura gráfica / Humor",
-      "voices": "Español",
-      "subtitles": "Español",
-      "cover": "covers/drascula_v1.jpg",
-      "description": "Aventura española de humor absurdo: John Hacker viaja a Transilvania para rescatar a su novia del conde Drascula. Con voces en español.",
-      "game": {
-        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/drascula-juego.zip",
-        "sizeBytes": 67797855,
-        "sha256": "922ada1ededaef3a53267aa1b197c19d2e376f5dab00998507c70458387e8444"
-      },
-      "audio": {
-        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/drascula-audio.zip",
-        "sizeBytes": 36531452,
-        "sha256": "b508ee7f43b1c0b60bcb167d0d07ad651fbb3203752dd427f8578d67613d0666"
-      },
-      "engine": "scummvm",
-      "sizeBytes": 104329307,
-      "sizeLabel": "99.5 MB"
-    },
-    {
-      "id": "lure",
-      "name": "Lure of the Temptress",
-      "target": "lure",
-      "language": "es",
-      "year": "1992",
-      "company": "Revolution Software",
-      "genre": "Aventura gráfica / Fantasía",
-      "voices": "Sin voces",
-      "subtitles": "Español",
-      "cover": "covers/lure_v1.jpg",
-      "description": "Diermot, un campesino prisionero, debe liberar al pueblo de Turnvale del hechizo de la bruja Selena. La primera aventura de Revolution.",
-      "game": {
-        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/lure-juego.zip",
-        "sizeBytes": 2410887,
-        "sha256": "16a2e2452b194cd3d745010b7e64b7edf9bf7880a52ca9bc44ab3515cdbfc658"
-      },
-      "engine": "scummvm",
-      "sizeBytes": 2410887,
-      "sizeLabel": "2.3 MB"
-    },
-    {
       "id": "monkey",
       "name": "The Secret of Monkey Island (Talkie)",
       "target": "monkey",
@@ -447,6 +379,33 @@
       "engine": "scummvm",
       "sizeBytes": 77733948,
       "sizeLabel": "74.1 MB"
+    },
+    {
+      "id": "monkey2",
+      "name": "Monkey Island 2: LeChuck's Revenge (Talkie)",
+      "target": "monkey2",
+      "engineId": "scumm",
+      "language": "es",
+      "year": "1991",
+      "company": "LucasArts",
+      "genre": "Aventura gráfica / Humor",
+      "voices": "Inglés",
+      "subtitles": "Español",
+      "cover": "covers/monkey2.jpg",
+      "description": "Guybrush vuelve a buscar el tesoro de Big Whoop, con las voces de la Special Edition y los textos en español. Repack privado; solo para uso personal.",
+      "game": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/monkey2-juego.zip",
+        "sizeBytes": 6425287,
+        "sha256": "c1340546ece8615a86206948d105961b3362a6faefea4b75f959cea18d900851"
+      },
+      "audio": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/monkey2-audio.zip",
+        "sizeBytes": 114380039,
+        "sha256": "8b25d1a20ca493ac1c0accd1fa41edd743efafa8ec7f8b041f98742b3c442824"
+      },
+      "engine": "scummvm",
+      "sizeBytes": 120805326,
+      "sizeLabel": "115.2 MB"
     }
   ]
 }
