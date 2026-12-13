@@ -420,6 +420,33 @@
       "engine": "scummvm",
       "sizeBytes": 141566562,
       "sizeLabel": "135.0 MB"
+    },
+    {
+      "id": "atlantis",
+      "name": "Indiana Jones and the Fate of Atlantis (Talkie)",
+      "target": "atlantis",
+      "engineId": "scumm",
+      "language": "es",
+      "year": "1992",
+      "company": "LucasArts",
+      "genre": "Aventura gráfica",
+      "voices": "Inglés",
+      "subtitles": "Español",
+      "cover": "covers/atlantis.jpg",
+      "description": "La versión CD Talkie, con voces en inglés y los textos traducidos al español. Repack privado; solo para uso personal.",
+      "game": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/atlantis-juego.zip",
+        "sizeBytes": 6455005,
+        "sha256": "28d150b02c5f62683380539e647385fe7776b847baa4e0c9fb36696487525518"
+      },
+      "audio": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/atlantis-audio.zip",
+        "sizeBytes": 71278943,
+        "sha256": "43775148460713f17018d21d9d7ae9f1c4a3275a93cea44231774e16c48d6407"
+      },
+      "engine": "scummvm",
+      "sizeBytes": 77733948,
+      "sizeLabel": "74.1 MB"
     }
   ]
 }
