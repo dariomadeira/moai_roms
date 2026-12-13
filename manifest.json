@@ -393,6 +393,33 @@
       "engine": "scummvm",
       "sizeBytes": 2410887,
       "sizeLabel": "2.3 MB"
+    },
+    {
+      "id": "monkey",
+      "name": "The Secret of Monkey Island (Talkie)",
+      "target": "monkey",
+      "engineId": "scumm",
+      "language": "es",
+      "year": "1990",
+      "company": "LucasArts",
+      "genre": "Aventura gráfica / Humor",
+      "voices": "Inglés",
+      "subtitles": "Español",
+      "cover": "covers/monkey.jpg",
+      "description": "La primera aventura de Monkey Island, versión CD talkie con voces y música. Repack privado; solo para uso personal.",
+      "game": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/monkey-juego.zip",
+        "sizeBytes": 4560812,
+        "sha256": "ad0af44fd2c573596f7bc0f4bd15a6482c9e87a851c5ef96a1c3a27d71f6058e"
+      },
+      "audio": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/monkey-audio.zip",
+        "sizeBytes": 137005750,
+        "sha256": "3ca655ec38f566e42d7845fbb13121d741f295fc01d80dad42eb7d83c6dcadcd"
+      },
+      "engine": "scummvm",
+      "sizeBytes": 141566562,
+      "sizeLabel": "135.0 MB"
     }
   ]
 }
