@@ -406,6 +406,33 @@
       "engine": "scummvm",
       "sizeBytes": 120805326,
       "sizeLabel": "115.2 MB"
+    },
+    {
+      "id": "dig",
+      "name": "The Dig (Talkie)",
+      "target": "dig",
+      "engineId": "scumm",
+      "language": "es",
+      "year": "1995",
+      "company": "LucasArts",
+      "genre": "Aventura gráfica / Ciencia ficción",
+      "voices": "Inglés",
+      "subtitles": "Español",
+      "cover": "covers/dig.jpg",
+      "description": "Un equipo de astronautas queda atrapado en un asteroide y descubre una civilización alienígena. Versión CD talkie con los textos en español y voces en inglés. Repack privado; solo para uso personal.",
+      "game": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/dig-juego.zip",
+        "sizeBytes": 169295656,
+        "sha256": "b7b93a4bfacf2685dac3568a31fd44111e0c3155eb1103f957f4a5146ce9c9f3"
+      },
+      "audio": {
+        "url": "https://github.com/dariomadeira/moai_roms/releases/download/adventures-v1/dig-audio.zip",
+        "sizeBytes": 325300902,
+        "sha256": "9abf7401c876c1c0425ac60b8ad6c87d15be55409245db806cfe61cc497ad915"
+      },
+      "engine": "scummvm",
+      "sizeBytes": 494596558,
+      "sizeLabel": "471.7 MB"
     }
   ]
 }
